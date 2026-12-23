@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Agenda no WhatsApp com sinal</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.4 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f3f1ee;color:#111b21;padding:20px 14px 36px}
+main{max-width:860px;margin:0 auto}
+h1{font-size:25px;line-height:1.2;letter-spacing:-.01em}
+.sub{margin-top:6px;color:#54656f}
+.cols{display:grid;gap:18px;margin-top:18px}
+@media(min-width:760px){.cols{grid-template-columns:380px 1fr;align-items:start}}
+.zap{border-radius:14px;overflow:hidden;background:#efeae2;box-shadow:0 1px 3px rgba(11,20,26,.18);display:flex;flex-direction:column;height:560px}
+.topo{background:#075e54;color:#fff;padding:11px 14px;display:flex;gap:10px;align-items:center}
+.av{width:36px;height:36px;border-radius:50%;background:#dfe5e7;color:#075e54;display:grid;place-items:center;font-weight:700}
+.topo b{display:block;font-size:16px}.topo small{opacity:.8}
+.conv{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px}
+.m{max-width:84%;padding:7px 9px 5px;border-radius:8px;background:#fff;box-shadow:0 1px .5px rgba(11,20,26,.13);white-space:pre-line}
+.m.eu{align-self:flex-end;background:#d9fdd3}
+.m time{display:block;text-align:right;font-size:11px;color:#667781}
+.pix{margin-top:6px;border:1px dashed #8696a0;border-radius:6px;padding:7px;font-size:13px;color:#3b4a54}
+.dig{align-self:flex-start;color:#667781;font-size:13px;padding:2px 6px}
+.resp{display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:#f0f2f5;min-height:62px;align-content:center}
+button{font:inherit;cursor:pointer;border:0;border-radius:20px;padding:10px 14px;background:#fff;color:#075e54;font-weight:600;box-shadow:0 1px 2px rgba(11,20,26,.18)}
+button:focus-visible{outline:3px solid #075e54;outline-offset:2px}
+.ag{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(11,20,26,.14);padding:16px}
+.ag h2{font-size:17px}.ag p{color:#667781;font-size:13px}
+ul{list-style:none;margin-top:10px}
+li{display:grid;grid-template-columns:56px 1fr auto;gap:8px;padding:12px 0;border-top:1px solid #e9edef;align-items:center}
+li b{font-variant-numeric:tabular-nums}
+li span small{display:block;color:#667781}
+.st{font-size:12px;font-weight:700;padding:4px 9px;border-radius:6px;background:#e7f6ec;color:#0a6b3b;text-align:center}
+.st.esp{background:#fff3d6;color:#8a5a00}
+.st.vago{background:#f0f2f5;color:#667781;font-weight:600}
+li.novo{background:#fbfaf3}
+#conf{grid-column:1/-1;border-radius:8px;background:#075e54;color:#fff}
+.fim{margin-top:16px;color:#3b4a54}
+.aviso{margin-top:18px;font-size:12px;color:#667781}
+</style></head><body><main>
+<h1>Sua cliente marca e paga o sinal no WhatsApp</h1>
+<p class="sub">Toque nas respostas como se você fosse a cliente.</p>
+<div class="cols">
+<section class="zap" aria-label="Conversa de exemplo">
+ <div class="topo"><div class="av" id="ini">S</div><div><b class="nome">Studio Bella</b><small>online</small></div></div>
+ <div class="conv" id="conv" aria-live="polite"></div>
+ <div class="resp" id="resp"></div>
+</section>
+<section class="ag" aria-label="Agenda do salão">
+ <h2>Agenda de amanhã</h2><p>É o que você vê: <span class="nome">Studio Bella</span></p>
+ <ul id="lista"></ul>
+ <p class="fim" id="fim">O horário só fica como confirmado depois que você confere o sinal.</p>
+</section>
+</div>
+<p class="aviso">Demonstração com serviços, valores e horários de exemplo. Nenhum pagamento é feito aqui.</p>
+</main>
+<script>
+const q=new URLSearchParams(location.search).get('n');
+const NOME=(q||'Studio Bella').slice(0,40);
+document.querySelectorAll('.nome').forEach(e=>e.textContent=NOME);
+document.getElementById('ini').textContent=NOME.trim()[0].toUpperCase();
+const $=i=>document.getElementById(i),conv=$('conv'),resp=$('resp');
+const S=[['Cílios','R$ 120','R$ 40'],['Sobrancelha','R$ 45','R$ 15'],['Unhas','R$ 70','R$ 20']];
+let sel={},min=14*60+2;
+const hora=()=>{min++;return String(min/60|0).padStart(2,'0')+':'+String(min%60).padStart(2,'0')};
+function msg(t,eu,extra){const d=document.createElement('div');d.className='m'+(eu?' eu':'');d.textContent=t;
+ if(extra){const x=document.createElement('div');x.className='pix';x.textContent=extra;d.appendChild(x)}
+ const h=document.createElement('time');h.textContent=hora();d.appendChild(h);conv.appendChild(d);conv.scrollTop=conv.scrollHeight}
+function bot(t,ops,extra){resp.textContent='';const d=document.createElement('div');d.className='dig';d.textContent='digitando...';conv.appendChild(d);conv.scrollTop=conv.scrollHeight;
+ setTimeout(()=>{d.remove();msg(t,false,extra);botoes(ops)},700)}
+function botoes(ops){resp.textContent='';(ops||[]).forEach(([r,f])=>{const b=document.createElement('button');b.textContent=r;b.onclick=()=>{msg(r,true);f()};resp.appendChild(b)})}
+function agenda(estado){const base=[['09:00','Marina','Unhas','ok'],['10:00','','',''],['14:30','','',''],['17:00','','','']];
+ const ul=$('lista');ul.textContent='';
+ base.forEach(([h,n,s,st])=>{let novo=false;if(sel.h===h&&estado){n='Cliente nova';s=sel.s[0]+', sinal '+sel.s[2];st=estado;novo=true}
+  const li=document.createElement('li');if(novo)li.className='novo';
+  const t=document.createElement('b');t.textContent=h;const c=document.createElement('span');c.textContent=n||'Livre';
+  if(s){const sm=document.createElement('small');sm.textContent=s;c.appendChild(sm)}
+  const e=document.createElement('span');e.className='st'+(st==='ok'?'':st?' esp':' vago');
+  e.textContent=st==='ok'?'Confirmado':st==='sinal'?'Aguardando sinal':st==='comp'?'Conferir sinal':'Vago';
+  li.append(t,c,e);
+  if(st==='comp'){const b=document.createElement('button');b.id='conf';b.textContent='Sinal caiu, confirmar';b.onclick=confirmar;li.appendChild(b)}
+  ul.appendChild(li)})}
+function inicio(){sel={};conv.textContent='';agenda();botoes([['Oi! Tem horário amanhã?',servico]])}
+function servico(){bot('Oi! Tem sim. Qual serviço você quer?',S.map(s=>[s[0]+' '+s[1],()=>{sel.s=s;horario()}]))}
+function horario(){bot('Amanhã tenho 10:00, 14:30 ou 17:00. Qual fica melhor?',['10:00','14:30','17:00'].map(h=>[h,()=>{sel.h=h;sinal()}]))}
+function sinal(){agenda('sinal');bot('Para segurar as '+sel.h+', o sinal é '+sel.s[2]+' no Pix. Ele é descontado no dia.',
+ [['Paguei, segue o comprovante',comprovante]],'Chave Pix do salão (exemplo): studio@exemplo.com')}
+function comprovante(){agenda('comp');$('fim').textContent='Agora é com você: toque em "Sinal caiu, confirmar" na agenda.';bot('Recebi. Vou conferir e já confirmo seu horário.');if(innerWidth<760)setTimeout(()=>{const c=$('conf');c&&c.scrollIntoView({block:'center',behavior:'smooth'})},2000)}
+function confirmar(){agenda('ok');$('fim').textContent='Horário confirmado e avisado, sem você digitar nada.';
+ bot('Confirmado! '+sel.s[0]+' amanhã às '+sel.h+'. Te lembro de manhã.',[['Ver de novo',()=>{$('fim').textContent='O horário só fica como confirmado depois que você confere o sinal.';inicio()}]])}
+inicio();
+</script></body></html>
